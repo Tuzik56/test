@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<net xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     version="1.20"
+     junctionCornerDetail="5"
+     limitTurnSpeed="5.50"
+     xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00"
+              convBoundary="0.36,-15000.00,0.36,36.72"
+              origBoundary="10000000000.00,10000000000.00,-10000000000.00,-10000000000.00"
+              projParameter="!"/>
+
+    <!-- INTERNAL EDGE -->
+    <edge id=":J2_0" function="internal">
+        <lane id=":J2_0_0"
+              index="0"
+              speed="1000.00"
+              length="0.10"
+              shape="0.36,-0.84 0.36,-0.84"/>
+    </edge>
+
+    <!-- LONG ROAD TO TRAFFIC LIGHT (x3 length) -->
+    <edge id="E0"
+          from="J1"
+          to="J2"
+          priority="-1">
+
+        <lane id="E0_0"
+              index="0"
+              speed="1000.00"
+              length="14999.16"
+              shape="0.36,-15000.00 0.36,-0.84"/>
+    </edge>
+
+    <!-- SHORT EXIT ROAD -->
+    <edge id="E1"
+          from="J2"
+          to="J3"
+          priority="-1">
+
+        <lane id="E1_0"
+              index="0"
+              speed="1000.00"
+              length="37.56"
+              shape="0.36,-0.84 0.36,36.72"/>
+    </edge>
+
+    <!-- ALWAYS RED TRAFFIC LIGHT -->
+    <tlLogic id="J2"
+             type="static"
+             programID="0"
+             offset="0">
+
+        <phase duration="1000000"
+               state="r"/>
+
+    </tlLogic>
+
+    <!-- JUNCTIONS -->
+    <junction id="J1"
+              type="dead_end"
+              x="0.36"
+              y="-15000.00"
+              incLanes=""
+              intLanes=""
+              shape="-1.24,-15000.00 1.96,-15000.00"/>
+
+    <junction id="J2"
+              type="traffic_light"
+              x="0.36"
+              y="-0.84"
+              incLanes="E0_0"
+              intLanes=":J2_0_0"
+              shape="-1.24,-0.84 1.96,-0.84 -1.24,-0.84">
+
+        <request index="0"
+                 response="0"
+                 foes="0"
+                 cont="0"/>
+
+    </junction>
+
+    <junction id="J3"
+              type="dead_end"
+              x="0.36"
+              y="36.72"
+              incLanes="E1_0"
+              intLanes=""
+              shape="1.96,36.72 -1.24,36.72"/>
+
+    <!-- CONNECTIONS -->
+    <connection from="E0"
+                to="E1"
+                fromLane="0"
+                toLane="0"
+                via=":J2_0_0"
+                tl="J2"
+                linkIndex="0"
+                dir="s"
+                state="O"/>
+
+    <connection from=":J2_0"
+                to="E1"
+                fromLane="0"
+                toLane="0"
+                dir="s"
+                state="M"/>
+
+</net>
